@@ -1,0 +1,166 @@
+.py-page .html-jump {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.py-page .station-card:nth-child(8) span,
+.py-page .station-card:nth-child(9) span {
+  color: #3d6ea8;
+}
+
+.py-lines {
+  display: grid;
+}
+
+.py-line {
+  display: block;
+  padding: 0 8px;
+  margin: 0 -8px;
+  border-left: 4px solid transparent;
+  border-radius: 4px;
+  white-space: pre;
+}
+
+.py-line.is-run {
+  background: rgba(27, 138, 128, 0.12);
+  border-left-color: var(--teal);
+}
+
+.py-line.is-skip {
+  opacity: 0.4;
+}
+
+.py-line.is-error {
+  background: rgba(226, 90, 56, 0.16);
+  border-left-color: var(--coral);
+}
+
+.py-quiz-code {
+  font-size: 16px;
+}
+
+.py-quiz-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.py-choice {
+  border: 2px solid rgba(36, 24, 15, 0.14);
+  border-radius: 14px;
+  background: var(--cream);
+  padding: 12px 14px;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 15px;
+  text-align: left;
+  white-space: pre;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.py-choice:hover:not(:disabled),
+.py-choice:focus-visible {
+  border-color: var(--teal);
+  outline: none;
+}
+
+.py-choice:disabled {
+  cursor: default;
+}
+
+.py-choice.is-right {
+  border-color: var(--teal);
+  background: #d9f2ef;
+}
+
+.py-choice.is-wrong {
+  border-color: var(--coral);
+  background: #fde8e2;
+}
+
+.py-quiz-feedback {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.py-inputs {
+  display: grid;
+  gap: 6px;
+}
+
+.py-inputs textarea {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 2px solid rgba(36, 24, 15, 0.16);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  resize: vertical;
+}
+
+.py-output {
+  min-height: clamp(180px, 30dvh, 300px);
+  max-height: 420px;
+  overflow: auto;
+}
+
+.py-output.has-error {
+  background: #fde8e2;
+  color: #7a2412;
+}
+
+.py-compare {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cream);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.py-compare th,
+.py-compare td {
+  padding: 12px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px dashed var(--line);
+}
+
+.py-compare thead th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: var(--stamp);
+  color: var(--cream);
+}
+
+.py-compare tbody th {
+  font-family: var(--serif);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.py-compare pre {
+  margin: 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+@media (max-width: 700px) {
+  .py-page .html-jump {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .py-quiz-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .py-compare {
+    display: block;
+    overflow-x: auto;
+  }
+}

@@ -239,6 +239,82 @@ function highlightJs(src) {
   return out
 }
 
+const PY_KEYWORDS = new Set([
+  'def',
+  'return',
+  'if',
+  'elif',
+  'else',
+  'for',
+  'in',
+  'while',
+  'and',
+  'or',
+  'not',
+  'True',
+  'False',
+  'None',
+  'import',
+  'from',
+  'as',
+  'break',
+  'continue',
+  'pass'
+])
+
+function highlightPython(src) {
+  const text = String(src)
+  let i = 0
+  let out = ''
+
+  while (i < text.length) {
+    const ch = text[i]
+    if (ch === '#') {
+      const end = text.indexOf('\n', i)
+      const chunk = end === -1 ? text.slice(i) : text.slice(i, end)
+      out += `<span class="code-comment">${escapeCode(chunk)}</span>`
+      i += chunk.length
+      continue
+    }
+    const prefixed = /[fF]/.test(ch) && (text[i + 1] === "'" || text[i + 1] === '"')
+    if (ch === "'" || ch === '"' || prefixed) {
+      const q = prefixed ? text[i + 1] : ch
+      let j = i + (prefixed ? 2 : 1)
+      while (j < text.length && text[j] !== q && text[j] !== '\n') {
+        if (text[j] === '\\') j += 1
+        j += 1
+      }
+      out += `<span class="code-val">${escapeCode(text.slice(i, Math.min(text.length, j + 1)))}</span>`
+      i = j + 1
+      continue
+    }
+    if (/\d/.test(ch) && (i === 0 || !/\w/.test(text[i - 1]))) {
+      let j = i + 1
+      while (j < text.length && /[\d.]/.test(text[j])) j += 1
+      out += `<span class="code-val">${escapeCode(text.slice(i, j))}</span>`
+      i = j
+      continue
+    }
+    if (/[A-Za-z_]/.test(ch)) {
+      let j = i + 1
+      while (j < text.length && /\w/.test(text[j])) j += 1
+      const word = text.slice(i, j)
+      const cls = PY_KEYWORDS.has(word) ? 'code-tag' : 'code-attr'
+      out += `<span class="${cls}">${escapeCode(word)}</span>`
+      i = j
+      continue
+    }
+    if ('{}()[]:.,=<>!+-*/%'.includes(ch)) {
+      out += `<span class="code-punct">${escapeCode(ch)}</span>`
+      i += 1
+      continue
+    }
+    out += escapeCode(ch)
+    i += 1
+  }
+  return out
+}
+
 function bindCodeEditor(textarea, highlight) {
   const wrap = textarea.closest('.code-editor')
   const pre = wrap && wrap.querySelector('.code-highlight')
@@ -263,5 +339,6 @@ window.CSD_HIGHLIGHT = {
   html: highlightHtml,
   css: highlightCss,
   js: highlightJs,
+  python: highlightPython,
   bindEditor: bindCodeEditor
 }

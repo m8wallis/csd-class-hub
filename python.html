@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python basics · CSD Class Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="html.css" />
+    <link rel="stylesheet" href="js.css" />
+    <link rel="stylesheet" href="python.css" />
+  </head>
+  <body class="html-page js-page py-page">
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CSD</span>
+        <span class="brand-text">Class Hub</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Hub</a>
+        <a href="js.html">JS</a>
+        <a href="#print">Print</a>
+        <a href="#variables">Variables</a>
+        <a href="#functions">Functions</a>
+        <a href="#if">If</a>
+        <a href="#lists">Lists</a>
+        <a href="#dicts">Dictionaries</a>
+        <a href="#loops">Loops</a>
+        <a href="#predict">Predict</a>
+        <a href="#try">Try it</a>
+      </nav>
+      <a class="btn btn-tiny btn-ghost" href="js.html">JS basics</a>
+      <a class="btn btn-tiny" href="index.html">Back to hub</a>
+    </header>
+
+    <main id="top">
+      <section class="hero lab-hero">
+        <div class="hero-copy">
+          <p class="kicker">Computer science · Python</p>
+          <h1>Python reads almost like English.</h1>
+          <p class="lede">
+            Python is one of the most popular programming languages in the world. It’s used for
+            games, websites, robots, and AI. It has no curly braces and no semicolons. Instead,
+            <strong>spaces at the start of a line</strong> show which code belongs together. Click
+            around: the code is on one side and the result is on the other.
+          </p>
+        </div>
+        <nav class="station-jump html-jump" aria-label="Python stations">
+          <a class="station-card" href="#print">
+            <span>01</span>
+            <strong>Print</strong>
+            <em>Show a value</em>
+          </a>
+          <a class="station-card" href="#variables">
+            <span>02</span>
+            <strong>Variables</strong>
+            <em>A labeled box</em>
+          </a>
+          <a class="station-card" href="#functions">
+            <span>03</span>
+            <strong>Functions</strong>
+            <em>def a recipe</em>
+          </a>
+          <a class="station-card" href="#if">
+            <span>04</span>
+            <strong>If</strong>
+            <em>Indent to choose</em>
+          </a>
+          <a class="station-card" href="#lists">
+            <span>05</span>
+            <strong>Lists</strong>
+            <em>Items in order</em>
+          </a>
+          <a class="station-card" href="#dicts">
+            <span>06</span>
+            <strong>Dictionaries</strong>
+            <em>Look up by name</em>
+          </a>
+          <a class="station-card" href="#loops">
+            <span>07</span>
+            <strong>Loops</strong>
+            <em>for each item</em>
+          </a>
+          <a class="station-card" href="#predict">
+            <span>08</span>
+            <strong>Predict</strong>
+            <em>Guess the output</em>
+          </a>
+          <a class="station-card" href="#try">
+            <span>09</span>
+            <strong>Try it</strong>
+            <em>Real Python</em>
+          </a>
+        </nav>
+      </section>
+
+      <section class="section lab-station" id="print">
+        <div class="section-head">
+          <p class="kicker">01 · Print and values</p>
+          <h2>print() shows a value on the screen.</h2>
+          <p>
+            A string is text in quotes. An int is a whole number and a float has a decimal point. A
+            bool is only <code>True</code> or <code>False</code>, with a capital letter in Python.
+            <code>print()</code> displays whatever is inside the parentheses.
+          </p>
+        </div>
+        <div class="lab-split">
+          <div class="panel lab-play">
+            <p class="points-sub">Pick a kind of value</p>
+            <div class="chip-row" id="value-chips"></div>
+            <p class="points-sub">Tap a piece</p>
+            <div
+              class="tag-sandwich"
+              id="value-sandwich"
+              role="group"
+              aria-label="Parts of a line"
+            ></div>
+            <div class="mini-browser">
+              <div class="mini-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em>output</em>
+              </div>
+              <pre class="js-console" id="value-console"></pre>
+            </div>
+          </div>
+          <aside class="panel lab-notes">
+            <p class="kicker">The code</p>
+            <pre class="code-caption" id="value-code"></pre>
+            <p class="lab-explain" id="value-explain"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section lab-station" id="variables">
+        <div class="section-head">
+          <p class="kicker">02 · Variables</p>
+          <h2>A variable is a labeled box. No let needed.</h2>
+          <p>
+            In Python you make a variable just by giving it a name and a value with
+            <code>=</code>. Store a new value and the old one is replaced. <code>+=</code> is a
+            shortcut for “add to what’s already there.”
+          </p>
+        </div>
+        <div class="lab-split">
+          <div class="panel lab-play">
+            <p class="points-sub">Change the box</p>
+            <p class="js-readout" id="var-readout"></p>
+            <div class="lab-actions" id="var-actions">
+              <button class="btn btn-small" type="button" data-var="-1">− 1</button>
+              <button class="btn btn-small" type="button" data-var="1">+ 1</button>
+              <button class="btn btn-small" type="button" data-var="10">+= 10</button>
+              <button class="btn btn-small btn-ghost" type="button" data-var="reset">Reset</button>
+            </div>
+            <div class="mini-browser">
+              <div class="mini-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em>output</em>
+              </div>
+              <pre class="js-console" id="var-console"></pre>
+            </div>
+          </div>
+          <aside class="panel lab-notes">
+            <p class="kicker">The code</p>
+            <pre class="code-caption" id="var-code"></pre>
+            <p class="lab-explain" id="var-explain"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section lab-station" id="functions">
+        <div class="section-head">
+          <p class="kicker">03 · Functions</p>
+          <h2>def makes a recipe you can call.</h2>
+          <p>
+            <code>def</code> starts a function. The line ends with a colon, and everything indented
+            under it is the recipe. <code>return</code> hands a value back. Change the input: the
+            recipe stays the same, but the result changes.
+          </p>
+        </div>
+        <div class="lab-split">
+          <div class="panel lab-play">
+            <p class="points-sub">Pick a function</p>
+            <div class="chip-row" id="fn-chips"></div>
+            <label class="js-field">
+              <span id="fn-input-label">Input</span>
+              <input id="fn-input" type="text" autocomplete="off" />
+            </label>
+            <div class="mini-browser">
+              <div class="mini-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em>output</em>
+              </div>
+              <pre class="js-console" id="fn-console"></pre>
+            </div>
+          </div>
+          <aside class="panel lab-notes">
+            <p class="kicker">The code</p>
+            <pre class="code-caption" id="fn-code"></pre>
+            <p class="lab-explain" id="fn-explain"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section lab-station" id="if">
+        <div class="section-head">
+          <p class="kicker">04 · If, elif, else</p>
+          <h2>Indentation decides what runs.</h2>
+          <p>
+            Each condition ends with a colon. The indented lines under it only run when that
+            condition is <code>True</code>. <code>elif</code> means “else if”: Python checks each
+            condition from top to bottom and runs only the first one that’s true.
+          </p>
+        </div>
+        <div class="lab-split">
+          <div class="panel lab-play">
+            <p class="points-sub">Pick a score</p>
+            <div class="chip-row" id="if-chips"></div>
+            <p class="points-sub">Indentation</p>
+            <div class="chip-row" id="indent-chips"></div>
+            <div class="mini-browser">
+              <div class="mini-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em>output</em>
+              </div>
+              <pre class="js-console" id="if-console"></pre>
+            </div>
+          </div>
+          <aside class="panel lab-notes">
+            <p class="kicker">The code</p>
+            <pre class="code-caption py-lines" id="if-code"></pre>
+            <p class="lab-explain" id="if-explain"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section lab-station" id="lists">
+        <div class="section-head">
+          <p class="kicker">05 · Lists</p>
+          <h2>A list keeps items in order.</h2>
+          <p>
+            Square brackets hold the items. The first index is <code>0</code>. Python has a special
+            trick: negative numbers count from the end, so <code>-1</code> is always the last item.
+            <code>len()</code> tells you how many items there are.
+          </p>
+        </div>
+        <div class="lab-split">
+          <div class="panel lab-play">
+            <p class="points-sub">Tap an item</p>
+            <div class="js-slots" id="list-slots"></div>
+            <p class="points-sub">Count from</p>
+            <div class="chip-row" id="list-mode"></div>
+            <div class="lab-actions">
+              <button class="btn btn-small" type="button" id="list-append">
+                append('cookies')
+              </button>
+              <button class="btn btn-small btn-ghost" type="button" id="list-reset">
+                Reset list
+              </button>
+            </div>
+            <div class="mini-browser">
+              <div class="mini-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em>output</em>
+              </div>
+              <pre class="js-console" id="list-console"></pre>
+            </div>
+          </div>
+          <aside class="panel lab-notes">
+            <p class="kicker">The code</p>
+            <pre class="code-caption" id="list-code"></pre>
+            <p class="lab-explain" id="list-explain"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section lab-station" id="dicts">
+        <div class="section-head">
+          <p class="kicker">06 · Dictionaries</p>
+          <h2>A dictionary looks things up by name.</h2>
+          <p>
+            Curly braces hold pairs: a <strong>key</strong> in quotes, a colon, then the
+            <strong>value</strong>. Like a real dictionary, you look up a word (the key) to find its
+            meaning (the value): <code>student['name']</code>.
+          </p>
+        </div>
+        <div class="lab-split">
+          <div class="panel lab-play">
+            <p class="points-sub">Tap a key</p>
+            <div class="js-slots" id="dict-keys"></div>
+            <div class="mini-browser">
+              <div class="mini-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em>output</em>
+              </div>
+              <pre class="js-console" id="dict-console"></pre>
+            </div>
+          </div>
+          <aside class="panel lab-notes">
+            <p class="kicker">The code</p>
+            <pre class="code-caption" id="dict-code"></pre>
+            <p class="lab-explain" id="dict-explain"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section lab-station" id="loops">
+        <div class="section-head">
+          <p class="kicker">07 · Loops</p>
+          <h2>for visits each item, one at a time.</h2>
+          <p>
+            <code>for snack in snacks:</code> means “take each item from the list, call it
+            <code>snack</code>, and run the indented lines.” <code>range(3)</code> gives you the
+            numbers 0, 1, and 2 when you just want to repeat something.
+          </p>
+        </div>
+        <div class="lab-split">
+          <div class="panel lab-play">
+            <p class="points-sub">Loop over</p>
+            <div class="chip-row" id="loop-chips"></div>
+            <div class="js-slots" id="loop-slots"></div>
+            <div class="lab-actions">
+              <button class="btn btn-small" type="button" id="loop-next">Next pass</button>
+              <button class="btn btn-small btn-ghost" type="button" id="loop-reset">
+                Start over
+              </button>
+            </div>
+            <div class="mini-browser">
+              <div class="mini-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em>output</em>
+              </div>
+              <pre class="js-console" id="loop-console"></pre>
+            </div>
+          </div>
+          <aside class="panel lab-notes">
+            <p class="kicker">The code</p>
+            <pre class="code-caption" id="loop-code"></pre>
+            <p class="lab-explain" id="loop-explain"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section lab-station" id="predict">
+        <div class="section-head">
+          <p class="kicker">08 · Predict the output</p>
+          <h2>Read the code. What will it print?</h2>
+          <p>
+            Programmers read code in their heads all the time. Pick an answer, then check it. Try to
+            get all of them without running anything.
+          </p>
+        </div>
+        <div class="lab-split">
+          <div class="panel lab-play">
+            <p class="points-sub" id="quiz-progress"></p>
+            <pre class="code-caption py-quiz-code" id="quiz-code"></pre>
+            <div class="py-quiz-choices" id="quiz-choices"></div>
+            <p class="py-quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+            <div class="lab-actions">
+              <button class="btn btn-small btn-ghost" type="button" id="quiz-prev">Back</button>
+              <button class="btn btn-small" type="button" id="quiz-next">Next question</button>
+            </div>
+          </div>
+          <aside class="panel lab-notes">
+            <p class="kicker">Score</p>
+            <p class="js-readout" id="quiz-score">0</p>
+            <p class="lab-explain" id="quiz-explain">
+              Each question checks one idea from the stations above.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section lab-station" id="try">
+        <div class="section-head">
+          <p class="kicker">09 · Try it</p>
+          <h2>Type real Python. Press Run.</h2>
+          <p>
+            This runs actual Python right in the browser. Start from a snippet, then change it. If
+            your code uses <code>input()</code>, type the answers in the Inputs box, one per line.
+            The first Run takes a few seconds while Python loads.
+          </p>
+        </div>
+        <div class="try-split js-try">
+          <div class="panel lab-play">
+            <p class="points-sub">Start from</p>
+            <div class="chip-row" id="try-chips"></div>
+            <ul class="code-key" aria-label="Color key">
+              <li><code class="code-tag">keyword</code></li>
+              <li><code class="code-val">string / number</code></li>
+              <li><code class="code-comment"># comment</code></li>
+            </ul>
+            <label class="try-editor">
+              <span class="try-label">Python</span>
+              <div class="code-editor">
+                <pre class="code-highlight" id="try-py-hl" aria-hidden="true"></pre>
+                <textarea id="try-py" spellcheck="false" rows="12"></textarea>
+              </div>
+            </label>
+            <div class="lab-actions">
+              <button class="btn btn-small" type="button" id="try-run">Run</button>
+              <button class="btn btn-small btn-ghost" type="button" id="try-stop">Stop</button>
+            </div>
+          </div>
+          <div class="panel lab-play">
+            <label class="py-inputs">
+              <span class="points-sub">Inputs for input(), one per line</span>
+              <textarea id="try-inputs" rows="3" spellcheck="false"></textarea>
+            </label>
+            <p class="points-sub">Output</p>
+            <pre class="js-console js-console-live py-output" id="try-console">Press Run.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lab-station" id="compare">
+        <div class="section-head">
+          <p class="kicker">Python vs JavaScript</p>
+          <h2>Same ideas, different spelling.</h2>
+          <p>You already know JavaScript. Here’s how the same idea looks in each language.</p>
+        </div>
+        <table class="py-compare">
+          <thead>
+            <tr>
+              <th>Idea</th>
+              <th>JavaScript</th>
+              <th>Python</th>
+            </tr>
+          </thead>
+          <tbody id="compare-rows"></tbody>
+        </table>
+      </section>
+
+      <section class="section lab-close">
+        <div class="section-head">
+          <p class="kicker">Keep these ideas</p>
+          <h2>Print, store, def, if. Then lists, dictionaries, and loops.</h2>
+          <p>
+            <code>print()</code> shows a value. A variable stores it under a name.
+            <code>def</code> makes a recipe. <code>if</code> picks a path, and indentation shows
+            which lines belong to it. A list is numbered items, a dictionary is named values, and
+            <code>for</code> visits each one.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>CSD Class Hub · Python basics · Print through loops</p>
+    </footer>
+
+    <script src="code-highlight.js"></script>
+    <script src="python.js"></script>
+  </body>
+</html>
