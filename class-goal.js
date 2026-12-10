@@ -18,6 +18,7 @@ window.CSD_CLASS_GOAL = {
     { id: '2026-11-20-tday', delta: 5, note: 'Solved the Kindness Conundrum!' },
     { id: '2026-12-08-fighting', delta: -5, note: 'Fighting' },
     { id: '2026-12-09-boost', delta: 2, note: 'Good Listening Boost' },
-    { id: '2026-12-09-boost2', delta: 1, note: 'Good Note Taking' }
+    { id: '2026-12-09-boost2', delta: 1, note: 'Good Note Taking' },
+    { id: '2026-12-10-boost', delta: 2, note: 'Trivia' }
   ]
 }
