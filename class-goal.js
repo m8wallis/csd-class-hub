@@ -20,6 +20,8 @@ window.CSD_CLASS_GOAL = {
     { id: '2026-12-09-boost', delta: 2, note: 'Good Listening Boost' },
     { id: '2026-12-09-boost2', delta: 1, note: 'Good Note Taking' },
     { id: '2026-12-10-boost', delta: 2, note: 'Trivia' },
-    { id: '2026-12-14-teach', delta: 1, note: 'Teaching!' }
+    { id: '2026-12-14-teach', delta: 1, note: 'Teaching!' },
+    { id: '2026-12-14-teach2', delta: -1, note: 'Talking' },
+    { id: '2026-12-14-teach3', delta: 2, note: 'Trivia!' }
   ]
 }
